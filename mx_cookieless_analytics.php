@@ -32,7 +32,7 @@ class Mx_Cookieless_Analytics extends Module
      * tracker release and publish a new module release so shops fetch the
      * fresh script.
      */
-    const TRACKER_VERSION = '1.2.1';
+    const TRACKER_VERSION = '1.2.2';
 
     public function __construct()
     {
