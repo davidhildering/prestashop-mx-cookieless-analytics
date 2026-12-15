@@ -5,7 +5,7 @@ Cookieless, privacy-friendly web analytics for [PrestaShop](https://prestashop.c
 - **No cookies, no consent banner.** MetriXs sets no cookies and stores no personal data or persistent identifiers, so no consent is required under the ePrivacy Directive / GDPR cookie rules.
 - **Opt-in, off by default.** Installing the module loads nothing and sends nothing. Tracking starts only after you paste your site API key and enable tracking.
 - **Automatic verification.** No DNS records, no theme edits: the module proves domain ownership to MetriXs itself.
-- **EU-hosted.** Data lives on MetriXs servers in Germany and never leaves the EU.
+- **EU-hosted.** Data is stored on MetriXs servers in Germany.
 - **Server-side order tracking.** `order_completed` is sent from your server the moment an order is validated, so redirect-based payment methods (iDEAL, Carte Bancaire, bank transfers) are captured. Revenue, AOV, conversion rate, funnel, and top products appear in your MetriXs dashboard.
 - **Logged-in customer exclusion.** On by default, so your own test orders and account visits never pollute your stats.
 - **AI traffic panel.** See visitors arriving from ChatGPT, Perplexity, Gemini and other AI assistants. Team, Pro and Agency plans add a GEO-readiness audit (can AI systems read your pages?) and a classic SEO audit on the Visibility tab.
@@ -49,7 +49,7 @@ Turn off **Enable tracking** to pause instantly. Uninstalling the module also no
 
 ## Privacy
 
-What MetriXs does **not** do: no cookies, no visitor IP storage (daily-rotating salted hash only), no cross-day visitor identification, no data outside the EU. Details: [metrixs.eu/data-policy](https://metrixs.eu/data-policy).
+What MetriXs does **not** do: no cookies, no visitor IP storage (daily-rotating salted hash only), no cross-day visitor identification. Details: [metrixs.eu/data-policy](https://metrixs.eu/data-policy).
 
 ## License
 
