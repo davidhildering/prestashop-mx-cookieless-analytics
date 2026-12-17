@@ -7,7 +7,7 @@ Cookieless, privacy-friendly web analytics for [PrestaShop](https://prestashop.c
 - **Automatic verification.** No DNS records, no theme edits: the module proves domain ownership to MetriXs itself.
 - **EU-hosted.** Data is stored on MetriXs servers in Germany.
 - **Server-side order tracking.** `order_completed` is sent from your server the moment an order is validated, so redirect-based payment methods (iDEAL, Carte Bancaire, bank transfers) are captured. Revenue, AOV, conversion rate, funnel, and top products appear in your MetriXs dashboard.
-- **Logged-in customer exclusion.** On by default, so your own test orders and account visits never pollute your stats.
+- **Leave out logged-in customers if you want.** Off by default, because their orders would otherwise show no channel. Turn it on when you place many test orders yourself.
 - **AI traffic panel.** See visitors arriving from ChatGPT, Perplexity, Gemini and other AI assistants. Team, Pro and Agency plans add a GEO-readiness audit (can AI systems read your pages?) and a classic SEO audit on the Visibility tab.
 - **Security tab.** An audit of your shop's HTTPS, security-header and cookie posture, plus a live feed of blocked bots.
 - **MCP server.** Query your analytics read-only from Claude, ChatGPT, Gemini or Copilot: MetriXs ships a first-party MCP server at mcp.metrixs.eu.
@@ -37,7 +37,7 @@ Your dashboard is at [app.metrixs.eu](https://app.metrixs.eu): visitors, pagevie
 | `MXCOAN_API_KEY` | — | Site-scoped API key (`mtx_live_…`) from the MetriXs dashboard. Grants analytics access for this one shop only, revocable at any time. |
 | `MXCOAN_API_BASE` | `https://app.metrixs.eu` | MetriXs endpoint. Only change for self-hosted setups. |
 | `MXCOAN_DOMAIN` | *(auto)* | Shop domain used for tracking. Leave empty to auto-detect. |
-| `MXCOAN_EXCLUDE_LOGGED_IN` | `1` | Skip tracking for logged-in customer accounts. |
+| `MXCOAN_EXCLUDE_LOGGED_IN` | `0` | Skip tracking for logged-in customers. Their orders then show no channel. Was `1` for shops that installed a version before 1.3.0. |
 | `MXCOAN_CONNECTED` | `0` | Set automatically by the verification flow. Do not edit by hand. |
 | `MXCOAN_CHALLENGE` | — | Verification token. Set automatically. Do not edit by hand. |
 

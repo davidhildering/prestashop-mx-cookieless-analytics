@@ -38,7 +38,7 @@ class Mx_Cookieless_Analytics extends Module
     {
         $this->name = 'mx_cookieless_analytics';
         $this->tab = 'analytics_stats';
-        $this->version = '1.2.0';
+        $this->version = '1.3.0';
         $this->author = 'MetriXs Analytics';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = array('min' => '8.0.0', 'max' => _PS_VERSION_);
@@ -68,7 +68,8 @@ class Mx_Cookieless_Analytics extends Module
             && Configuration::updateValue('MXCOAN_API_KEY', '')
             && Configuration::updateValue('MXCOAN_API_BASE', 'https://app.metrixs.eu')
             && Configuration::updateValue('MXCOAN_DOMAIN', '')
-            && Configuration::updateValue('MXCOAN_EXCLUDE_LOGGED_IN', 1)
+            // Off: otherwise orders of logged-in customers have no channel.
+            && Configuration::updateValue('MXCOAN_EXCLUDE_LOGGED_IN', 0)
             && Configuration::updateValue('MXCOAN_CONNECTED', 0);
     }
 
@@ -228,7 +229,7 @@ class Mx_Cookieless_Analytics extends Module
                     array(
                         'type' => 'switch',
                         'label' => $this->trans('Exclude logged-in customers', array(), 'Modules.Mxcookielessanalytics.Admin'),
-                        'desc' => $this->trans('Never count visits of logged-in customer accounts (your own test orders included).', array(), 'Modules.Mxcookielessanalytics.Admin'),
+                        'desc' => $this->trans('Never count visits of logged-in customers, or of guests who are checking out. Their orders still count as revenue, but without the channel they came from.', array(), 'Modules.Mxcookielessanalytics.Admin'),
                         'name' => 'MXCOAN_EXCLUDE_LOGGED_IN',
                         'is_bool' => true,
                         'values' => array(

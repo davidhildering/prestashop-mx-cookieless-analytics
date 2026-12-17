@@ -1,3 +1,9 @@
+# 1.3.0
+## 2026-12-17
+
+1. [](#improved)
+    * New installations also count customers who are logged in, so their orders show which channel they came from. Shops that already use the module keep their own setting; turn off "Exclude logged-in customers" to get the same.
+
 # 1.2.0
 ## 2026-12-17
 
