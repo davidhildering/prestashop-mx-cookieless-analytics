@@ -1,3 +1,12 @@
+# 1.2.0
+## 2026-12-17
+
+1. [](#new)
+    * Orders now show which channel, campaign and country they came from.
+    * The checkout funnel now includes the step where a visitor starts the checkout.
+2. [](#fixed)
+    * The checkout funnel counted all orders of a day as one buyer.
+
 # 1.1.4
 ## 2026-12-15
 

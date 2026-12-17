@@ -32,13 +32,13 @@ class Mx_Cookieless_Analytics extends Module
      * tracker release and publish a new module release so shops fetch the
      * fresh script.
      */
-    const TRACKER_VERSION = '1.2.2';
+    const TRACKER_VERSION = '1.2.4';
 
     public function __construct()
     {
         $this->name = 'mx_cookieless_analytics';
         $this->tab = 'analytics_stats';
-        $this->version = '1.1.4';
+        $this->version = '1.2.0';
         $this->author = 'MetriXs Analytics';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = array('min' => '8.0.0', 'max' => _PS_VERSION_);
@@ -297,7 +297,61 @@ class Mx_Cookieless_Analytics extends Module
         $src = $apiBase . '/tracker.js?v=' . self::TRACKER_VERSION;
 
         return '<script defer data-domain="' . htmlspecialchars($domain, ENT_QUOTES, 'UTF-8')
-            . '" src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '"></script>';
+            . '" src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '"></script>'
+            . $this->checkoutScript();
+    }
+
+    /**
+     * Code that connects an order to the visit it came from. Derived from the
+     * cart with the shop's secret, so nothing is stored, not on the visitor's
+     * device either, and the payment webhook arrives at the same code. Letters
+     * only: digits could be taken for a card number.
+     *
+     * @param int $cartId
+     * @return string
+     */
+    private function visitCode($cartId)
+    {
+        if ((int) $cartId <= 0) {
+            return '';
+        }
+        $hash = hash_hmac('sha256', 'mxcoan-visit-' . (int) $cartId, _COOKIE_KEY_);
+
+        return strtr(substr($hash, 0, 32), '0123456789abcdef', 'abcdefghijklmnop');
+    }
+
+    /**
+     * checkout_started, sent by the visitor's browser on the checkout page.
+     * MetriXs counts a reloaded page once.
+     *
+     * @return string
+     */
+    private function checkoutScript()
+    {
+        $controller = $this->context->controller;
+        $cart = $this->context->cart;
+        if (
+            !isset($controller->php_self) || $controller->php_self !== 'order'
+            || !Validate::isLoadedObject($cart) || $cart->nbProducts() <= 0
+        ) {
+            return '';
+        }
+
+        try {
+            $props = json_encode(array(
+                'total' => (float) $cart->getOrderTotal(true, Cart::BOTH),
+                'currency' => (string) $this->context->currency->iso_code,
+                'visit' => $this->visitCode($cart->id),
+            ), JSON_HEX_TAG | JSON_HEX_AMP);
+        } catch (Exception $e) {
+            return ''; // Statistics never break the checkout.
+        }
+
+        // The tracker is deferred and may load later still: wait for it, at
+        // most 10 seconds.
+        return '<script>(function(n){function s(){if(window.metrixs){window.metrixs("checkout_started",{props:'
+            . $props . '})}else if(n++<20){setTimeout(s,500)}}'
+            . 'document.readyState==="loading"?document.addEventListener("DOMContentLoaded",s):s()})(0)</script>';
     }
 
     // ─── Commerce (server-side, captures redirect payments) ────────────────
@@ -367,6 +421,10 @@ class Mx_Cookieless_Analytics extends Module
         );
         if ($discountCode !== '') {
             $props['discount_code'] = $discountCode;
+        }
+        $visit = $this->visitCode($order->id_cart);
+        if ($visit !== '') {
+            $props['visit'] = $visit;
         }
 
         $payload = array(
