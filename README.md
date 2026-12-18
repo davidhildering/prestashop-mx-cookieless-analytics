@@ -8,7 +8,7 @@ Cookieless, privacy-friendly web analytics for [PrestaShop](https://prestashop.c
 - **EU-hosted.** Data is stored on MetriXs servers in Germany.
 - **Server-side order tracking.** `order_completed` is sent from your server the moment an order is validated, so redirect-based payment methods (iDEAL, Carte Bancaire, bank transfers) are captured. Revenue, AOV, conversion rate, funnel, and top products appear in your MetriXs dashboard.
 - **Leave out logged-in customers if you want.** Off by default, because their orders would otherwise show no channel. Turn it on when you place many test orders yourself.
-- **AI traffic panel.** See visitors arriving from ChatGPT, Perplexity, Gemini and other AI assistants. Team, Pro and Agency plans add a GEO-readiness audit (can AI systems read your pages?) and a classic SEO audit on the Visibility tab.
+- **AI traffic panel.** See visitors arriving from ChatGPT, Perplexity, Gemini and other AI assistants. Pro, Team and Agency plans add a GEO-readiness audit (can AI systems read your pages?) and a classic SEO audit on the Visibility tab.
 - **Security tab.** An audit of your shop's HTTPS, security-header and cookie posture, plus a live feed of blocked bots.
 - **MCP server.** Query your analytics read-only from Claude, ChatGPT, Gemini or Copilot: MetriXs ships a first-party MCP server at mcp.metrixs.eu.
 - **Custom funnels.** Build a conversion funnel from any pages and events, sequential, flexible or strict, with per-step drop-off and previous-period comparison (Basic plan and up).
